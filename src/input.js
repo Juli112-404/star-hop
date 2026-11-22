@@ -43,6 +43,10 @@ const StarHopInput=(()=>{
     canvas.addEventListener('pointercancel',event=>{if(event.pointerId===pointer)cancel()});
     canvas.addEventListener('lostpointercapture',event=>{if(event.pointerId===pointer)cancel()});
     canvas.addEventListener('contextmenu',event=>event.preventDefault());
+    // Cancel native long-press selection without consuming pointerup or launching twice.
+    canvas.addEventListener('touchstart',event=>event.preventDefault(),{passive:false});
+    canvas.addEventListener('selectstart',event=>event.preventDefault());
+    canvas.addEventListener('dragstart',event=>event.preventDefault());
     document.addEventListener('pointerdown',event=>{if(event.target!==canvas)cancel()},{capture:true});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
     addEventListener('blur',cancel);

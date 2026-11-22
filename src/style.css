@@ -16,3 +16,7 @@
 .input-settings input{width:20px;height:20px;accent-color:#75edce}
 .input-settings button{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:#75edce;color:#102b29;font-weight:700}
 canvas{-webkit-touch-callout:none}
+
+/* Mobile WebKit requires prefixed selection and callout suppression on descendants. */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{touch-action:none;-webkit-user-drag:none}

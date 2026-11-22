@@ -115,3 +115,16 @@ fingers.event('pointerup');assert.equal(fingers.shots,1);
 const right=setup('release');right.event('pointerdown',{button:2});right.event('pointerup',{button:2});
 assert.equal(right.shots,0);
 console.log('PASS idle orbit hold, original rotation speed while pressed, running clocks and moving planets, preserved click/twin physics and pointer cancellation');
+
+for(const type of ['touchstart','selectstart','dragstart','contextmenu']){
+  const mobile=setup('release');let prevented=false;
+  mobile.event('pointerdown');
+  mobile.event(type,{preventDefault(){prevented=true}});
+  assert(prevented,type+' must suppress browser defaults');
+  assert(mobile.input.holding(),type+' must preserve the hold');
+  mobile.step(20);mobile.event('pointerup');
+  assert.equal(mobile.shots,1,type+' must still release exactly once');
+}
+const css=fs.readFileSync('src/style.css','utf8');
+assert(css.includes('html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'));
+console.log('PASS mobile native selection/callout prevention preserves hold and release');
