@@ -3,3 +3,16 @@
 
 
 .endless .top a{font-size:28px;min-width:44px;min-height:44px;display:grid;place-items:center}.endless .stats #wallet{display:block;color:#ffe184}.endless #revive{margin-top:10px}.endless .panel [hidden]{display:none}
+.audio-toggle{min-width:44px;min-height:44px;background:#192b3d;border:1px solid #3a5065;border-radius:10px;color:#edf5ff;font-size:21px;line-height:1}
+.endless .top .audio-toggle{order:2}
+.endless .top .stats{order:3}
+.home-audio{position:fixed;right:20px;top:18px;z-index:20}.home-audio[hidden]{display:none}
+.settings-toggle{position:fixed;right:74px;top:18px;z-index:20;min-width:44px;min-height:44px;background:#192b3d;border:1px solid #3a5065;border-radius:10px;color:#edf5ff;font-size:23px}
+.settings-toggle[hidden]{display:none}
+.input-settings{width:min(320px,calc(100vw - 40px));padding:24px;border:1px solid #385065;border-radius:20px;background:#142335;color:#edf5ff}
+.input-settings::backdrop{background:#08101aaa}
+.input-settings h2{font-size:20px;margin:0 0 20px}
+.input-settings label{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer}
+.input-settings input{width:20px;height:20px;accent-color:#75edce}
+.input-settings button{display:block;width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:#75edce;color:#102b29;font-weight:700}
+canvas{-webkit-touch-callout:none}

@@ -4,6 +4,7 @@ const {Physics}=OrbitEngine;
 const walletKey=judgeMode?'star-hop-judge-endless-wallet-v1':'star-hop-endless-wallet-v1';
 const walletLabel=document.querySelector('#wallet');
 let run,guide,guideAt=-1,camera=null,view=null;
+orbit.getGame=()=>run?.game;
 function loadWallet(){
   try{return new StarEconomy(JSON.parse(localStorage.getItem(walletKey)||'{}'))}
   catch{return new StarEconomy()}
@@ -18,25 +19,33 @@ orbit.onStart=()=>{
   showWallet();
   run=new StarEndless.EndlessRun();
   run.next();
+  StarHopAudio.reset(run.game);
   camera=view=null;
   guideAt=-1;
 };
-orbit.onAction=()=>run.game.action();
+orbit.onAction=()=>{
+  const used=run.game.used;
+  run.game.action();
+  if(run.game.used>used)StarHopAudio.play('launch');
+};
 orbit.onRevive=()=>{
   wallet=loadWallet();
   if(!run.revive(wallet)){showWallet();return false}
+  StarHopAudio.reset(run.game);
   saveWallet();
   guideAt=-1;
   return true;
 };
 orbit.update=dt=>{
   const game=run.game;
-  game.step(dt);
+  StarHopInput.step(game,dt);
   if(game.state==='playing'&&game.used>0&&!game.flight&&!game.inTransit)game.fail('未抵达目标');
   if(run.collect()){wallet=loadWallet();wallet.balance++;saveWallet()}
+  StarHopAudio.watch(game);
   if(game.state==='dead'){
     orbit.fail(game.reason,wallet.balance>=StarEndless.revivalCost);
   }else if(run.advance()){
+    StarHopAudio.reset(run.game);
     orbit.setScore(run.score);
     orbit.message(game.perfects?'PERFECT +10':'+10');
     guideAt=-1;
@@ -186,6 +195,10 @@ orbit.draw=(dt=1/60)=>{
   }
   const radius=Math.max(6,3.5/scale);
   circle(game.ball,radius,null,'#fff');
+  if(StarHopInput.holding()){
+    c.lineWidth=2;
+    circle(game.ball,radius+5+Math.sin(game.time*5)*1.5,'#ffe8ad');
+  }
   if(level.twinOffset){
     const p=game.node(game.current),a=game.angle+game.twinGap(),r=game.radius();
     const twin=game.twin?.ball||{x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r};

@@ -1,0 +1,22 @@
+Audio assets for 行星行
+
+Space Arp
+Author: Centurion_of_war
+Source: https://opengameart.org/content/space-arp
+File: space_arp_0.ogg (saved locally as space-arp.ogg)
+License: CC0 1.0
+
+Completion sound
+Author: Brandon Morris (submitted by HaelDB)
+Source: https://opengameart.org/content/completion-sound
+File: completetask_0.mp3 (saved locally as perfect-a.mp3)
+License selected from the alternatives listed on the source page: CC0
+
+Game Sound Effects
+Author: KASTLE Knight
+Source: https://opengameart.org/content/game-sound-effects
+Files: Shoot.wav, Select.wav, Coin.wav, Hit.wav
+License: CC0
+
+CC0 dedication: https://creativecommons.org/publicdomain/zero/1.0/
+Original recordings are embedded without waveform edits. Playback gains are adjusted.
